@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>People &amp; Basics | Sano Thimi grocery prices</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="images/tomato.png">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Main">
+    <a class="brand" href="./">
+      <img src="images/tomato.png" width="36" height="36" alt="">
+      People &amp; Basics
+    </a>
+    <a href="#prices">Prices</a>
+    <a href="#about">About</a>
+    <button id="theme" aria-label="Dark mode" aria-pressed="false">Dark mode</button>
+    <a class="primary" href="#report">+ Add price</a>
+  </nav>
+</header>
+<main>
+  <section class="intro">
+    <div>
+      <strong class="tag">Sano Thimi · Bhaktapur</strong>
+      <h1>What’s a kilo<br>going for?</h1>
+      <p>Compare grocery prices across shops in Sano Thimi. Pick an item to see where it costs less.</p>
+      <small id="notice"></small>
+    </div>
+    <div class="chart">
+      <h2>Lowest prices</h2>
+      <p>Rupees per kg · current results</p>
+      <div id="bars"></div>
+    </div>
+  </section>
+  <section id="prices">
+    <div class="row">
+      <h2>Price board</h2>
+      <button id="saved" aria-pressed="false">♡ Saved</button>
+    </div>
+    <div class="filters">
+      <label>Search<input type="search" id="query" placeholder="Try rice or Shop A"></label>
+      <label>Category<select id="category"><option value="">All categories</option></select></label>
+      <label>Sort by<select id="sort">
+        <option value="item">Item name</option>
+        <option value="low">Price, low to high</option>
+        <option value="high">Price, high to low</option>
+      </select></label>
+      <button id="reset">Reset</button>
+    </div>
+    <div class="row">
+      <p id="summary" role="status"></p>
+      <a href="#prices" id="share">Share view</a>
+    </div>
+    <p id="failure" role="alert" hidden>Couldn’t load data.json. Open the site through a web server and refresh. Your local entries are still available.</p>
+    <div id="cards"></div>
+  </section>
+  <section id="report">
+    <h2>Add a price</h2>
+    <p>Enter the price for one kilogram. This entry stays in this browser.</p>
+    <form novalidate>
+      <label>Item<input name="item" required maxlength="45" placeholder="Red lentils"><small></small></label>
+      <label>Shop or landmark<input name="shop" required maxlength="60"><small></small></label>
+      <label>Category<select name="category" required><option value="">Choose a category</option></select><small></small></label>
+      <label>Rs per kg<input name="price" type="number" min="0.01" step="0.01" required><small></small></label>
+      <label>Date checked<input name="date" type="date" required><small></small></label>
+      <button class="primary">Add to board</button>
+    </form>
+    <p role="status" id="message"></p>
+    <button id="export" disabled>Download my entries</button>
+  </section>
+  <section id="about">
+    <strong class="tag">SDG 2 · Zero Hunger</strong>
+    <h2>Why compare prices?</h2>
+    <p>When you’re buying five kilos of rice, a difference of Rs 8 per kilo leaves Rs 40 for vegetables. For someone walking to the shops in Sano Thimi, it helps to know whether the extra stop is worth it.</p>
+    <p>Goal 2 calls for everyone to have enough nutritious food all year. The <a href="https://sdgs.un.org/goals/goal2">United Nations</a> estimates that 8.2% of people worldwide were undernourished in 2024. That figure is global. This board only compares individual prices.</p>
+  </section>
+</main>
+<footer>People &amp; Basics · Sano Thimi <a href="sources.md">Source notes</a></footer>
+</body>
+</html>
